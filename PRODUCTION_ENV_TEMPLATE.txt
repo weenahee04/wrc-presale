@@ -1,0 +1,37 @@
+# ================================
+# WRC Production Environment Variables
+# ================================
+# These should be set in Netlify Dashboard
+# Site Settings → Environment Variables
+
+# 🔐 JWT Authentication
+# ⚠️ CRITICAL: Generate a NEW strong secret (>32 chars) for production
+# Example: wrc-prod-jwt-A8x2mP9qW5nR7vT4kL3hY6fB1dC0eZ-2025
+JWT_SECRET=<GENERATE_NEW_STRONG_SECRET>
+
+# 🔥 Firebase Service Account
+# Get this from Firebase Console:
+# Project Settings → Service Accounts → Generate new private key
+# Copy the entire JSON content (minified, no line breaks)
+FIREBASE_SERVICE_ACCOUNT={"type":"service_account","project_id":"wrc-presale-production",...}
+
+# 🌐 Solana Configuration
+# ⚠️ CRITICAL: Use mainnet-beta for production
+SOLANA_NETWORK=mainnet-beta
+SOLANA_RPC_URL=https://api.mainnet-beta.solana.com
+
+# 💰 Project Wallet
+# ⚠️ CRITICAL: Use your REAL mainnet wallet that will receive SOL
+# This should be a wallet you control and have backed up
+PROJECT_WALLET=<YOUR_MAINNET_WALLET_ADDRESS>
+
+# 👨‍💼 Admin Wallets
+# Comma-separated list of wallet addresses that get admin access
+# ⚠️ Add your team's wallet addresses here
+ADMIN_WALLETS=<ADMIN_WALLET_1>,<ADMIN_WALLET_2>
+
+# Example with real values (DO NOT USE THESE):
+# JWT_SECRET=wrc-prod-jwt-A8x2mP9qW5nR7vT4kL3hY6fB1dC0eZ-2025
+# SOLANA_NETWORK=mainnet-beta
+# PROJECT_WALLET=YourRealMainnetWallet43CharactersLongAddress
+# ADMIN_WALLETS=AdminWallet1...,AdminWallet2...
